@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scanrefer_pv_single": {
+    "source": "Measured frozen-backbone and seed-111 CC-3DVG validation records",
+    "baseline": {
+      "samples": 9508,
+      "acc_025": 0.5902398228645325,
+      "acc_050": 0.47591501474380493,
+      "unique_count": 1419,
+      "multiple_count": 8089
+    },
+    "baseline_tolerance": {
+      "acc_025": 0.00005,
+      "acc_050": 0.00005
+    },
+    "cc3dvg_seed111": {
+      "samples": 9508,
+      "acc_025": 0.6000210642814636,
+      "acc_050": 0.4894825518131256,
+      "mean_iou": 0.40436437726020813,
+      "unique_acc_025": 0.8794925808906555,
+      "unique_acc_050": 0.7526426911354065,
+      "multiple_acc_025": 0.5509951710700989,
+      "multiple_acc_050": 0.44331809878349304
+    }
+  }
+}
+

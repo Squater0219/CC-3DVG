@@ -1,0 +1,18 @@
+# The anonymous archive is a whitelist of this directory only.
+# Never include the following from a development checkout:
+artifacts/
+outputs/
+**/*.pth
+**/*.pt
+**/*.ckpt
+**/*.npz
+**/__pycache__/
+**/*.pyc
+experiment_tracking/
+tensorboard_output/
+output/
+experiments/
+*_experiment/
+scripts[0-9]*/
+.git/
+

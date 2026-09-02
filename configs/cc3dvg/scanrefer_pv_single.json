@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "experiment": "scanrefer_pv_single",
+  "dataset": "scanrefer",
+  "split": "val",
+  "seed": 111,
+  "num_predictions": 256,
+  "hypothesis_iou_threshold": 0.8,
+  "minimum_hypothesis_size": 2,
+  "evaluation_thresholds": [0.25, 0.5],
+  "paths": {
+    "reference_metrics": "configs/reference_metrics.json",
+    "backbone_checkpoint": "artifacts/checkpoints/PV-Ground_ScanRefer_single.pth",
+    "backbone_prediction_cache": "artifacts/cache/pv_single_scanrefer",
+    "selector_cache": "artifacts/cache/cc3dvg/selector_val.pth",
+    "localizer_cache": "artifacts/cache/cc3dvg/localizer_val.pth",
+    "cc3dvg_checkpoint": "artifacts/checkpoints/cc3dvg_scanrefer_pv_single_seed111.pth",
+    "output_dir": "outputs/scanrefer_pv_single"
+  },
+  "backbone": {
+    "name": "PV-Ground single-stage",
+    "checkpoint_sha256": "2ce57d00a6de9fb2df5c1f836fcfd17f02e040ce753ffbca5ed2d6df4861f3ad",
+    "checkpoint_size": 787588696,
+    "decoder_layers": 6,
+    "use_color": true,
+    "use_height": false,
+    "use_multiview": false,
+    "self_attend": true,
+    "detect_intermediate": true
+  },
+  "cc3dvg": {
+    "checkpoint_sha256": "b55a99a4b8c66b90af07818a05e78eb9a561683b6d3e526692a0a9fc10e1c548",
+    "selector_hidden_dim": 192,
+    "selector_heads": 6,
+    "selector_layers": 1,
+    "dropout": 0.1,
+    "localizer_hidden_dim": 128,
+    "query_dim": 288,
+    "member_descriptor_dim": 12,
+    "population_descriptor_dim": 9,
+    "routing": "always_route_no_safe_router",
+    "expected_samples": 9508,
+    "expected_hypotheses": 82953,
+    "expected_members": 811105
+  }
+}
+

@@ -1,0 +1,10 @@
+artifacts/
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.npz
+__pycache__/
+*.py[cod]
+.DS_Store
+
