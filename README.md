@@ -13,6 +13,7 @@
 [![Task](https://img.shields.io/badge/Task-3D%20Visual%20Grounding-6f42c1.svg)](#overview)
 [![Dataset](https://img.shields.io/badge/Dataset-ScanRefer-2ea44f.svg)](#released-results)
 [![Conference](https://img.shields.io/badge/WACV-2027-8a2be2.svg)](https://wacv.thecvf.com/Conferences/2027/AcceptedPapers)
+[![Checkpoint](https://img.shields.io/badge/Checkpoint-Google%20Drive-4285F4.svg)](https://drive.google.com/file/d/1YuDBYRLS66MhoUTp73teY3ieI-U99U0d/view?usp=sharing)
 
 *A lightweight post-generation framework that turns redundant predictions from
 a frozen 3D visual grounding model into structured consensus evidence.*
@@ -137,8 +138,10 @@ export ARTIFACT_ROOT="${PROJECT_ROOT}/artifacts"
 
 ### 3. Prepare released artifacts
 
-Dataset files and pretrained weights are not redistributed. Place the released
-checkpoint and frozen feature caches under:
+Download the released **ScanRefer / PV-Ground Single / seed 111 CC-3DVG
+checkpoint** from [Google Drive](https://drive.google.com/file/d/1YuDBYRLS66MhoUTp73teY3ieI-U99U0d/view?usp=sharing).
+Dataset files and frozen backbone feature caches are not redistributed. Place
+the downloaded checkpoint and frozen feature caches under:
 
 ```text
 ${ARTIFACT_ROOT}/
