@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if submission files contain common machine-local or identity leaks."""
+"""Fail if release files contain common machine-local or private-data leaks."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SKIP = {Path(__file__).resolve(), PROJECT_ROOT / "README.md"}
 SUFFIXES = {".py", ".sh", ".md", ".json", ".yml", ".yaml", ".txt"}
-# Built by fragments so the scanner does not report its own signatures.
 PATTERNS = {
     "absolute local path": re.compile("/" + "(?:home|Users|SSD[0-9]*)/"),
     "email address": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -32,10 +31,9 @@ def main() -> None:
     if leaks:
         for path, line, label in leaks:
             print(f"{path}:{line}: {label}")
-        raise SystemExit(f"anonymity audit failed with {len(leaks)} finding(s)")
-    print("Anonymous-package audit PASS")
+        raise SystemExit(f"release audit failed with {len(leaks)} finding(s)")
+    print("Public-release audit PASS")
 
 
 if __name__ == "__main__":
     main()
-

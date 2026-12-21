@@ -1,4 +1,4 @@
-# The anonymous archive is a whitelist of this directory only.
+# The public release archive is a whitelist of this directory only.
 # Never include the following from a development checkout:
 artifacts/
 outputs/
@@ -15,4 +15,3 @@ experiments/
 *_experiment/
 scripts[0-9]*/
 .git/
-

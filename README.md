@@ -2,14 +2,17 @@
 
 # CC-3DVG
 
-### Consensus-Conditioned Reasoning for 3D Visual Grounding
+### Prediction Consensus Reasoning for 3D Visual Grounding
 
-**Anonymous WACV Supplementary Code**
+**Minjung Gong · Yejun Jung · Dongyun Kim · Jinsun Park**
+
+**Accepted at the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) 2027**
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](environment.yml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6-ee4c2c.svg)](environment.yml)
 [![Task](https://img.shields.io/badge/Task-3D%20Visual%20Grounding-6f42c1.svg)](#overview)
 [![Dataset](https://img.shields.io/badge/Dataset-ScanRefer-2ea44f.svg)](#released-results)
+[![Conference](https://img.shields.io/badge/WACV-2027-8a2be2.svg)](https://wacv.thecvf.com/Conferences/2027/AcceptedPapers)
 
 *A lightweight post-generation framework that turns redundant predictions from
 a frozen 3D visual grounding model into structured consensus evidence.*
@@ -217,7 +220,7 @@ reproduction gate.
 │   │   └── scanrefer_pv_single.json
 │   └── reference_metrics.json
 ├── scripts/
-│   ├── audit_anonymity.py
+│   ├── audit_release.py
 │   ├── evaluate_cc3dvg.sh
 │   ├── prepare_data.sh
 │   └── reproduce_main_results.sh
@@ -245,21 +248,24 @@ If evaluation stops before producing metrics, verify:
 
 Do not modify the expected cache cardinalities to bypass an artifact mismatch.
 
-## Anonymous Submission Check
+## Citation
 
-Before creating an archive or pushing an update, run:
+If you find CC-3DVG useful in your research, please cite our WACV 2027 paper:
 
-```bash
-python scripts/audit_anonymity.py
+```bibtex
+@inproceedings{gong2027cc3dvg,
+  title     = {{CC-3DVG}: Prediction Consensus Reasoning for 3D Visual Grounding},
+  author    = {Gong, Minjung and Jung, Yejun and Kim, Dongyun and Park, Jinsun},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},
+  year      = {2027}
+}
 ```
 
-Only the files in this repository are intended for release. Datasets,
-checkpoints, caches, generated predictions, development logs, experimental
-branches, and prior Git history are excluded.
+Before creating a release archive, run `python scripts/audit_release.py` to
+check for machine-local paths, private addresses, and development artifacts.
 
 ## Acknowledgements
 
 This implementation builds on the standard ScanRefer evaluation protocol and
 the frozen PV-Ground prediction interface. We thank the authors of the public
 3D visual grounding and 3D detection codebases that enabled this work.
-
